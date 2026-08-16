@@ -5,8 +5,6 @@ import Anthropic from "@anthropic-ai/sdk";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const client = new Anthropic();
-
 // Die 5 Schritte, exakt wie im Webinar. Reihenfolge ist wichtig.
 const SCHRITTE = [
   {
@@ -109,6 +107,9 @@ export async function POST(req: Request) {
     if (!answers || typeof answers !== "object") {
       return Response.json({ error: "Keine Antworten erhalten." }, { status: 400 });
     }
+
+    // Erst hier, zur Laufzeit, die Verbindung aufbauen (Key ist dann da).
+    const client = new Anthropic();
 
     // Antworten lesbar für das Modell aufbereiten
     let eingabe = "";
