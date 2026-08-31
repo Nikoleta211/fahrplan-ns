@@ -3,7 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 // Läuft als Serverless-Funktion auf Vercel. Der API-Key bleibt serverseitig,
 // er ist im Browser nie sichtbar.
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 // Die 5 Schritte, exakt wie im Webinar. Reihenfolge ist wichtig.
 const SCHRITTE = [
